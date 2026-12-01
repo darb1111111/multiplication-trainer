@@ -37,7 +37,7 @@ function showError(message) {
   result.hidden = false;
   result.className = "result incorrect";
   resultIcon.textContent = "!";
-  resultTitle.textContent = "Не получилось";
+  resultTitle.textContent = "Болбой калды";
   resultMessage.textContent = message;
 }
 
@@ -66,7 +66,7 @@ async function generateQuestion() {
     num1.textContent = data.num1;
     num2.textContent = data.num2;
     equation.setAttribute("aria-label", `${data.num1} умножить на ${data.num2}`);
-    statusBadge.textContent = "Введите ответ";
+    statusBadge.textContent = "Жооп киргиз";
     statusBadge.classList.remove("loading");
   } catch (error) {
     questionId = null;
@@ -95,7 +95,7 @@ answerForm.addEventListener("submit", async (event) => {
   }
 
   setLoading(true);
-  statusBadge.textContent = "Проверяем";
+  statusBadge.textContent = "Текшерүү";
 
   try {
     const response = await fetch("/submit_answer", {
@@ -124,13 +124,13 @@ answerForm.addEventListener("submit", async (event) => {
     result.hidden = false;
     result.className = `result ${data.is_correct ? "correct" : "incorrect"}`;
     resultIcon.textContent = data.is_correct ? "✓" : "×";
-    resultTitle.textContent = data.is_correct ? "Верно" : "Нужно ещё раз";
+    resultTitle.textContent = data.is_correct ? "Туура" : "Туура эмес";
     resultMessage.textContent = data.is_correct
       ? `Правильный ответ: ${data.correct_answer}`
-      : `Вы ответили ${data.user_answer}. Правильный ответ: ${data.correct_answer}`;
-    statusBadge.textContent = data.is_correct ? "Ответ верный" : "Ответ неверный";
+      : `Вы ответили ${data.user_answer}. Туура жооп: ${data.correct_answer}`;
+    statusBadge.textContent = data.is_correct ? "Жооп туура" : "Жооп туура эмес";
   } catch (error) {
-    showError("Ответ не отправился. Попробуйте ещё раз.");
+    showError("Жооп жиберилмеди. Кайра аракет кылып көрүңүз.");
   } finally {
     setLoading(false);
     if (questionId) {
