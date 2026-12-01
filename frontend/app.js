@@ -126,8 +126,8 @@ answerForm.addEventListener("submit", async (event) => {
     resultIcon.textContent = data.is_correct ? "✓" : "×";
     resultTitle.textContent = data.is_correct ? "Туура" : "Туура эмес";
     resultMessage.textContent = data.is_correct
-      ? `Правильный ответ: ${data.correct_answer}`
-      : `Вы ответили ${data.user_answer}. Туура жооп: ${data.correct_answer}`;
+      ? `Туура жооп: ${data.correct_answer}`
+      : `Сиздин жооп ${data.user_answer}. Туура жооп: ${data.correct_answer}`;
     statusBadge.textContent = data.is_correct ? "Жооп туура" : "Жооп туура эмес";
   } catch (error) {
     showError("Жооп жиберилмеди. Кайра аракет кылып көрүңүз.");
